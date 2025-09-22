@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>수신거부</title>
+  <style>
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      background-color: #f9fafb;
+      color: #333;
+      text-align: center;
+      padding: 40px 20px;
+    }
+    .container {
+      max-width: 420px;
+      margin: auto;
+      background: #fff;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    }
+    h1 {
+      font-size: 1.5rem;
+      margin-bottom: 12px;
+    }
+    p {
+      font-size: 0.95rem;
+      color: #555;
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
+    button {
+      background-color: #2563eb;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-size: 1rem;
+      cursor: pointer;
+      width: 100%;
+    }
+    button:hover {
+      background-color: #1e4ed8;
+    }
+    .footer {
+      margin-top: 20px;
+      font-size: 0.8rem;
+      color: #888;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>수신 거부 신청</h1>
+    <p>
+      앞으로 <strong>광고성 이메일</strong>을 더 이상 받지 않으시려면  
+      아래 버튼을 눌러주세요.
+    </p>
+    <button onclick="unsubscribe()">수신거부하기</button>
+    <div class="footer">
+      문의: support@example.com | 고객센터 02-1234-5678  
+      <br/>© 2025 YourCompany. All rights reserved.
+    </div>
+  </div>
+
+  <script>
+    async function unsubscribe() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const email = urlParams.get("email");
+
+      if (!email) {
+        alert("잘못된 접근입니다. 이메일 주소가 필요합니다.");
+        return;
+      }
+
+      try {
+        const response = await fetch("https://script.google.com/macros/s/AKfycbyn8zhoq_AfxecQZi_moV7JjLJo1mQmyN3suPTG6gWKimiBJAstSmrtOpDkTTEefuqe/exec", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email })
+        });
+
+        const result = await response.json();
+
+        if (result.success) {
+          alert("수신거부가 완료되었습니다.");
+          window.location.href = "https://yourcompany.com";
+        } else {
+          alert(result.message || "처리 중 오류가 발생했습니다.");
+        }
+      } catch (error) {
+        alert("서버 연결에 실패했습니다.");
+      }
+    }
+  </script>
+</body>
+</html>
